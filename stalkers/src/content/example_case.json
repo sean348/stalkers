@@ -1,0 +1,10 @@
+{
+    "people": [ "patrick", "id2", "id3", "id4" ],
+    "accounts": [ "acc_patrick", "id2", "id3", "id4" ],
+    "posts": [ "id1", "id2", "id3", "id4" ],
+    "files": [ "id1", "id2", "id3", "id4" ],
+    "places": [ "id1", "id2", "id3", "id4" ],
+    "vehicles": [ "id1", "id2", "id3", "id4" ],
+
+    "answer": { "leaderId": "id",  "placeId": "id" }
+}
