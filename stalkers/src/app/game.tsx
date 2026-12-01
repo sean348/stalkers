@@ -22,7 +22,7 @@ export default function Game() {
 			<View style={{ flex: 1 }}>
 				<Phone/>
 				{/* Nav button ending */}
-				<Pressable style={global.button} onPress={() => router.replace("/ending")}>
+				<Pressable style={global.button} onPress={() => router.replace("/tempUITests")}>
 					<Text style={global.buttonText}>Ending</Text>
 				</Pressable>
 			</View>

@@ -19,6 +19,11 @@ export const global = StyleSheet.create({
     fontWeight: "bold",
     color: colours.heading
   },
+  subheading: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: colours.heading
+  },
   button: {
     marginTop: 12,
     paddingVertical: 12,

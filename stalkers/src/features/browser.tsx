@@ -1,55 +1,64 @@
 import { useState } from "react";
 import { Pressable, Text, View, TextInput, ScrollView } from "react-native";
 import { global } from '../styles/global'
-import { profileSearch } from "@/engine/tools";
-import { Account } from "@/engine/types";
+
+import AccountsSearch from "./laptop/accountsSearch";
+import MapsSearch from "./laptop/mapsSearch";
+import MetadataSearch from "./laptop/metadataSearch";
+import PropertySearch from "./laptop/propertySearch";
+import ReverseImageSearch from "./laptop/reverseImageSearch";
+import VehicleSearch from "./laptop/vehicleSearch";
+import Forum from "./laptop/forum";
 
 export default function Browser() {
 
-  // store typed text
-  const [text, setText] = useState("");
+  type Page = 
+    "home" | 
+    "accounts" | 
+    "maps" | 
+    "metadata" | 
+    "property" | 
+    "reverseImage" | 
+    "vehicle" | 
+    "forum";
 
-  // searrch result
-  const [account, setAccount] = useState<Account | null>();
-
-  function search() {
-    setAccount (profileSearch (text));
-  }
+  const [page, setPage] = useState<Page>("home");
 
   return (
     <View>
       {/* Heading */}
       <Text style={global.heading}>Browser</Text>
 
-      {/* Example searchbar */}
-      <View>
-        <TextInput
-          value={text}
-          onChangeText={setText}
-          onSubmitEditing={search}
-          placeholder="search username @patrickkjanee"
-          autoCapitalize="none"
-          style={{ backgroundColor: "white", marginTop: 8 }}
-        />
-        <Pressable style={global.button} onPress={search}>
-          <Text style={global.buttonText}>Search</Text>
-        </Pressable>
-      </View>
-      
-      {/* Example results */}
-      <ScrollView style={{ marginTop: 10 }}>
-        {account === null && <Text>No Profile found.</Text>}
+      {/* Back button */}
+      {page !== "home" && (
+        <View>
+          <Pressable onPress={() => setPage("home")}>
+            <Text>Back</Text>
+          </Pressable>
+        </View>
+      )}
 
-        { account && (
-          <View>
-            <Text>Id: {account.id}</Text>
-            <Text>PersonId: {account.personId}</Text>
-            <Text>Username: {account.username}</Text>
-            <Text>Bio: {account.bio}</Text>
-            <Text>Platform: {account.platform}</Text>
-          </View>
-        )}
-      </ScrollView>
+      {page === "home" && (
+        <View>
+          <Text style={global.subheading}>Tools</Text>
+          <Pressable onPress={() => setPage("accounts")}>Accounts search</Pressable>
+          <Pressable onPress={() => setPage("forum")}>Forum search</Pressable>
+          <Pressable onPress={() => setPage("maps")}>maps search</Pressable>
+          <Pressable onPress={() => setPage("metadata")}>metadata search</Pressable>
+          <Pressable onPress={() => setPage("property")}>property search</Pressable>
+          <Pressable onPress={() => setPage("reverseImage")}>reverse image search</Pressable>
+          <Pressable onPress={() => setPage("vehicle")}>Vehicle search</Pressable>
+        </View>
+      )}
+
+      {page === "accounts" && <AccountsSearch />}
+      {page === "forum" && <Forum />}
+      {page === "maps" && <MapsSearch />}
+      {page === "metadata" && <MetadataSearch />}
+      {page === "property" && <PropertySearch />}
+      {page === "reverseImage" && <ReverseImageSearch />}
+      {page === "vehicle" && <VehicleSearch />}
+
     </View>
   );
 }
