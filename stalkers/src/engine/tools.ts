@@ -82,7 +82,7 @@ export function mapsSearch (road: string): Place[] {
 // ==============================================================================================================
 // Vehicles search
 // ==============================================================================================================
-export function vehiclesSearch (plate: string): Vehicle[] {
+export function vehiclesSearch (plate: string): Vehicle | null {
 
   // game state tracker
   const game = useGameStore.getState();
@@ -90,15 +90,18 @@ export function vehiclesSearch (plate: string): Vehicle[] {
   // add time to user count down timer
   game.addTime(15);
 
-  // find vehicles by plate string
-  const vehicles = caseData.vehicles.filter(
+  // find vehicle by plate string
+  const vehicle = caseData.vehicles.find(
     (v) => v.plate === plate
   );
 
-  // add vehicles to found items in game state
-  vehicles.forEach((vehicle) => game.find(vehicle.id));
+  // if no vehicle, return nothing
+  if (!vehicle) return null;
 
-  return vehicles;
+  // add to the list of found items in game state
+  game.find(vehicle.id);
+
+  return vehicle;
 }
 
 
