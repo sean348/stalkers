@@ -1,1 +1,23 @@
-[]
+[
+    {
+        "id": "file_john_brody_jacket",
+        "postId": "",
+        "placeId": "n/a",
+        "isOriginal": false,
+        "takenAt": "01/12/26, 09:27"
+    },
+    {
+        "id": "file_john_brody_red_restaurant",
+        "postId": "",
+        "placeId": "n/a",
+        "isOriginal": false,
+        "takenAt": "01/12/2026, 09:32"
+    },
+    {
+        "id": "file_john_brody_motorbike",
+        "postId": "",
+        "placeId": "n/a",
+        "isOriginal": false,
+        "takenAt": "01/12/2026, 09:41"
+    }
+]

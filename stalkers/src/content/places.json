@@ -1,1 +1,26 @@
-[]
+[
+    {
+        "id": "place_warehouse",
+        "name": "unit 4",
+        "line1": "1A Chance Street ? - two streets",
+        "road": "Harold's Cove Rd",
+        "postcode": "HC15 8QA",
+        "ownerId": "should be gang leader?"
+    },
+    {
+        "id": "place_red_herring",
+        "name": "The Red Herring",
+        "line1": "1A",
+        "road": "Redland Way",
+        "postcode": "RH1 2ER",
+        "ownerId": ""
+    },
+    {
+        "id": "",
+        "name": "",
+        "line1": "",
+        "road": "",
+        "postcode": "",
+        "ownerId": ""
+    }
+]
