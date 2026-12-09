@@ -36,6 +36,7 @@ export type MediaFile = {
   isOriginal: boolean;
   description?: string;
   takenAt?: string;
+  similarToFileId?: string;
 }
 
 export type Place = {

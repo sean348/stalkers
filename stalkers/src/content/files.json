@@ -4,21 +4,24 @@
         "postId": "",
         "placeId": "n/a",
         "isOriginal": false,
-        "takenAt": "01/12/26, 09:27"
+        "takenAt": "01/12/26, 09:27",
+        "similarToFileId": "file_starting_evidence_ransom_note"
     },
     {
         "id": "file_john_brody_red_restaurant",
         "postId": "",
         "placeId": "n/a",
         "isOriginal": false,
-        "takenAt": "01/12/2026, 09:32"
+        "takenAt": "01/12/2026, 09:32",
+        "similarToFileId": "file_starting_evidence_ransom_note"
     },
     {
         "id": "file_john_brody_motorbike",
         "postId": "",
         "placeId": "n/a",
         "isOriginal": false,
-        "takenAt": "01/12/2026, 09:41"
+        "takenAt": "01/12/2026, 09:41",
+        "similarToFileId": "file_starting_evidence_ransom_note"
     },
 
 
