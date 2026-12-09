@@ -1,11 +1,113 @@
-import { Pressable, Text, View } from "react-native";
+
+import { Pressable, Text, View, TextInput, PanResponder, Animated } from "react-native";
+import { useState, useRef } from "react";
 import { global } from '../styles/global'
 import { useGameStore } from "@/state/gameStore";
 import { caseData } from "@/engine/caseData";
 
+// Sticky note
+function StickyNote({ remove }: { remove: () => void }) {
+
+  const [text, setText] = useState("");
+  const position = useRef(new Animated.ValueXY()).current;
+
+  // Allows the player to move the sticky note
+  const drag = useRef(
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+
+      onPanResponderGrant: () => {
+        position.extractOffset();
+        position.setValue({ x: 0, y: 0 });
+      },
+
+      onPanResponderMove: (_, gesture) => {
+        position.setValue({
+          x: gesture.dx,
+          y: gesture.dy
+        });
+      },
+
+      onPanResponderRelease: () => {
+        position.flattenOffset();
+      },
+
+      onPanResponderTerminate: () => {
+        position.flattenOffset();
+      }
+    })
+  ).current;
+
+  return (
+    <Animated.View
+      style={{
+        position: "absolute",
+        top: 20,
+        left: 20,
+        width: 180,
+        backgroundColor: "#FFE680",
+        padding: 10,
+        zIndex: 10,
+        transform: position.getTranslateTransform()
+      }}
+    >
+
+      {/* Drag the sticky note */}
+      <View
+        {...drag.panHandlers}
+        style={{
+          backgroundColor: "#E8CC65",
+          padding: 10
+        }}
+      >
+        <Text style={{ color: "black", fontWeight: "bold" }}>
+          Drag Note
+        </Text>
+      </View>
+
+      {/* Write inside the sticky note */}
+      <TextInput
+        value={text}
+        onChangeText={setText}
+        placeholder="Write your clue..."
+        placeholderTextColor="#777"
+        multiline
+        style={{
+          minHeight: 100,
+          color: "black",
+          textAlignVertical: "top"
+        }}
+      />
+
+      {/* Delete the sticky note */}
+      <Pressable onPress={remove}>
+        <Text style={{ color: "red" }}>Delete</Text>
+      </Pressable>
+
+    </Animated.View>
+  );
+}
+
 export default function Board() {
 
   const pinned = useGameStore((state) => state.pinned);
+
+  // Stores the sticky notes
+  const [notes, setNotes] = useState<number[]>([]);
+  const nextId = useRef(0);
+
+  // Adds a new sticky note
+  function addNote() {
+    const id = nextId.current++;
+    setNotes((current) => [...current, id]);
+  }
+
+  // Removes a sticky note
+  function removeNote(id: number) {
+    setNotes((current) =>
+      current.filter((note) => note !== id)
+    );
+  }
 
   console.log("EVIDENCE BOARD pinned: " + pinned);
 
@@ -55,17 +157,46 @@ export default function Board() {
 
   return (
     <View style={global.boardContainer}>
+
       {/* Evidence board header */}
       <View style={global.boardHeader}>
+
+        <Text style={global.body}>Evidence Board</Text>
+
+        {/* Add sticky note button */}
+        <Pressable
+          onPress={addNote}
+          style={{
+            backgroundColor: "#FFE680",
+            padding: 10,
+            borderRadius: 5
+          }}
+        >
+          <Text style={{ color: "black" }}>+ Add Note</Text>
+        </Pressable>
+
       </View>
 
-      <View style={global.boardContent}>
-        {/* Evicdence cards */}
+      <View style={[
+        global.boardContent,
+        { position: "relative", flex: 1 }
+      ]}>
+
+        {/* Evidence cards */}
         {pinned?.map((id) => (
           <View key={id}>
             {drawEvidenceCard(id)}
           </View>
         ))}
+
+        {/* Display sticky notes */}
+        {notes.map((id) => (
+          <StickyNote
+            key={id}
+            remove={() => removeNote(id)}
+          />
+        ))}
+
       </View>
     </View>
   );
