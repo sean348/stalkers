@@ -55,9 +55,6 @@ export default function AccountsSearch() {
 				value={text}
       />
 
-      {/* TEMP */}
-      <Text>@johnbrody67</Text>
-
       {/* Account */}
       {account && (
         <View style={global.accountContainer}>
@@ -79,7 +76,7 @@ export default function AccountsSearch() {
                   <Text style={global.bodySmall}>{post.description}</Text>
                 </View>
                 {/* image caption */}
-                <Text style={global.body}>{post.caption}</Text>
+                <Text style={global.bodySmall}>{post.caption}</Text>
               </Pressable>
             ))}
           </View>
