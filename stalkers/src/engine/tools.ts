@@ -132,3 +132,26 @@ export function fileSearch (fileId: string): MediaFile | null {
 
   return file;
 }
+
+// ==============================================================================================================
+// Property search
+// ==============================================================================================================
+export function propertySearch (address: string): Place[] {
+
+  // game state tracker
+  const game = useGameStore.getState();
+
+  // add time to user count down timer
+  game.addTime(15);
+
+  const search = address.trim().toLocaleLowerCase();
+
+  // find places wehere the first line or postcode matches 
+  const places = caseData.places.filter(
+    (place) => place.line1.toLocaleLowerCase().includes(search) || place.postcode.toLocaleLowerCase().includes(search));
+
+  // add places to found items in game store
+  places.forEach((place) => game.find(place.id));
+
+  return places;
+}
