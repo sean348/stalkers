@@ -29,6 +29,7 @@ export const caseData: CaseData = {
   files: take(allFiles as MediaFile[], exampleCase.files),
   places: take(allPlaces as Place[], exampleCase.places),
   vehicles: take(allVehicles as Vehicle[], exampleCase.vehicles),
+  startEvidence: take(allFiles as MediaFile[], exampleCase.startEvidence),
   
   answer: exampleCase.answer,
 };
