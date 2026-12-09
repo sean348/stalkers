@@ -7,13 +7,13 @@ import Board from "@/features/board";
 
 export default function Game() {
   return (
-    <View style={{ flex: 1 }}>
+    <View style={global.page}>
 		{/* Browser container */}
-		<View style={{ flex: 3, backgroundColor: "blue" }}>
+		<View style={{ flex: 3 }}>
 			<Browser/>
 		</View>
 		{/* Board & Phone container */}
-		<View style={{ flex: 2, backgroundColor: "red", flexDirection: "row" }}>
+		<View style={{ flex: 2, flexDirection: "row" }}>
 			{/* Board */}
 			<View style={{ flex: 3 }}>
 				<Board/>
@@ -22,8 +22,8 @@ export default function Game() {
 			<View style={{ flex: 1 }}>
 				<Phone/>
 				{/* Nav button ending */}
-				<Pressable style={global.button} onPress={() => router.replace("/tempUITests")}>
-					<Text style={global.buttonText}>Ending</Text>
+				<Pressable style={global.button} onPress={() => router.replace("/intro")}>
+					<Text style={global.buttonText}>Home page</Text>
 				</Pressable>
 			</View>
 		</View>

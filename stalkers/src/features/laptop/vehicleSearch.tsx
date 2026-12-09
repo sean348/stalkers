@@ -3,10 +3,13 @@ import { Pressable, Text, View, TextInput, ScrollView } from "react-native";
 import { global } from '../../styles/global'
 
 export default function VehicleSearch() {
+
+    const [text, setText] = useState("");
+    
     return (
-        <View>
+        <View style={global.browserContentContainer}>
             {/* Heading */}
-            <Text style={global.heading}>Vehicle search</Text>
+            <Text style={global.heading}>VEHICLE SEARCH</Text>
         </View>
     );
 };

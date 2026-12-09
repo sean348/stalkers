@@ -3,10 +3,13 @@ import { Pressable, Text, View, TextInput, ScrollView } from "react-native";
 import { global } from '../../styles/global'
 
 export default function MetadataSearch() {
+
+    const [text, setText] = useState("");
+    
     return (
-        <View>
+        <View style={global.browserContentContainer}>
             {/* Heading */}
-            <Text style={global.heading}>Metadata search</Text>
+            <Text style={global.heading}>METADATA SEARCH</Text>
         </View>
     );
 };
