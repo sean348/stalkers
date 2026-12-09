@@ -31,9 +31,11 @@ export type Post = {
 
 export type MediaFile = {
   id: string;
-  isOriginal: boolean;
-  takenAt?: string;
+  postId?: string;
   placeId?: string;
+  isOriginal: boolean;
+  description?: string;
+  takenAt?: string;
 }
 
 export type Place = {
@@ -52,7 +54,6 @@ export type Vehicle = {
   plate: string;
   colour: string;
   logbookIssued: string;
-  isRegistered: boolean;
 };
 
 // TODO: beyond MVP
@@ -70,6 +71,7 @@ export type CaseData = {
   places: Place[];
   files: MediaFile[];
   vehicles: Vehicle[];
+  startEvidence: MediaFile[];
   // notificatons for phone?
   answer: { leaderId: string; placeId: string }
 };
