@@ -13,9 +13,13 @@ export function reverseImageSearch (fileId: string): Post[] {
   // add time to user count down timer
   game.addTime(15);
 
+  // find the file
+  const matchingFiles = caseData.files.filter(
+    (file) => file.id === fileId || file.similarToFileId === fileId);
+
   // find all posts by fileId
   const posts = caseData.posts.filter(
-    (p) => p.fileId === fileId
+    (post) => matchingFiles.find((file) => file.id === post.fileId)
   );
 
   // add posts to found items in game state
