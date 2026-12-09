@@ -25,29 +25,49 @@ export default function Browser() {
   const [page, setPage] = useState<Page>("home");
 
   return (
-    <View>
-      {/* Heading */}
-      <Text style={global.heading}>Browser</Text>
+    <View style={global.browserContainer}>
 
-      {/* Back button */}
-      {page !== "home" && (
-        <View>
-          <Pressable onPress={() => setPage("home")}>
-            <Text>Back</Text>
-          </Pressable>
-        </View>
-      )}
+      <View style={global.browserHeaderContainer}>
+        {/* Back button */}
+        {page !== "home" && (
+          <View>
+            <Pressable onPress={() => setPage("home")}>
+              <Text style={global.body}>Back</Text>
+            </Pressable>
+          </View>
+        )}
+        {/* Url */}
+        <Text style={global.body}>https://{page}</Text>
+      </View>
 
       {page === "home" && (
-        <View>
-          <Text style={global.subheading}>Tools</Text>
-          <Pressable onPress={() => setPage("accounts")}>Accounts search</Pressable>
-          <Pressable onPress={() => setPage("forum")}>Forum search</Pressable>
-          <Pressable onPress={() => setPage("maps")}>maps search</Pressable>
-          <Pressable onPress={() => setPage("metadata")}>metadata search</Pressable>
-          <Pressable onPress={() => setPage("property")}>property search</Pressable>
-          <Pressable onPress={() => setPage("reverseImage")}>reverse image search</Pressable>
-          <Pressable onPress={() => setPage("vehicle")}>Vehicle search</Pressable>
+        <View style={global.browserContentContainer}>
+
+          <Text style={global.heading}>OPEN SOURCE INTELLIGENCE TOOLS</Text>
+
+          <View style={global.browserLinksContainer}>
+            <Pressable onPress={() => setPage("reverseImage")} style={global.browserLink}>
+              <Text style={global.body}>Reverse image search</Text>
+            </Pressable>
+            <Pressable onPress={() => setPage("accounts")} style={global.browserLink}>
+              <Text style={global.body}>Accounts search</Text>
+            </Pressable>
+            <Pressable onPress={() => setPage("forum")} style={global.browserLink}>
+              <Text style={global.body}>Forum search</Text>
+            </Pressable>
+            <Pressable onPress={() => setPage("maps")} style={global.browserLink}>
+              <Text style={global.body}>Maps search</Text>
+            </Pressable>
+            <Pressable onPress={() => setPage("metadata")} style={global.browserLink}>
+              <Text style={global.body}>Metadata search</Text>
+            </Pressable>
+            <Pressable onPress={() => setPage("property")} style={global.browserLink}>
+              <Text style={global.body}>Property search</Text>
+            </Pressable>
+            <Pressable onPress={() => setPage("vehicle")} style={global.browserLink}>
+              <Text style={global.body}>Vehicle search</Text>
+            </Pressable>
+          </View>
         </View>
       )}
 
@@ -58,7 +78,6 @@ export default function Browser() {
       {page === "property" && <PropertySearch />}
       {page === "reverseImage" && <ReverseImageSearch />}
       {page === "vehicle" && <VehicleSearch />}
-
     </View>
   );
 }

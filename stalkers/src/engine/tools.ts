@@ -1,4 +1,3 @@
-import data from "../content/example_case.json"
 import { useGameStore } from "@/state/gameStore";
 import { caseData } from "./caseData";
 import { Account, Post, Place, Vehicle, MediaFile } from "./types";
@@ -52,7 +51,7 @@ export function accountSearch (username: string ): Account | null {
 }
 
 // helperr: get all posts for account
-export function getPosts(accountId: string): Post[] {
+export function getPosts(accountId?: string): Post[] {
   return caseData.posts.filter((p) => p.accountId === accountId);
 }
 
