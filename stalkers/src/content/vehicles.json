@@ -1,1 +1,10 @@
-[]
+[
+    {
+        "id": "vehicle_silver_stolen_motorbike",
+        "make": "yamaha",
+        "personId": "john_brody",
+        "plate": "HO76 ART",
+        "colour": "Satin Silver",
+        "logbookIssued": "no"
+    }
+]
