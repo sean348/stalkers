@@ -189,5 +189,13 @@ export const global = StyleSheet.create({
     borderRadius: spacing.small,
     backgroundColor: colours.offBlack,
     paddingBottom: spacing.small
+  },
+
+  /* Evidence card */
+  deleteCard: {
+    position: "absolute",
+    top: 0,
+    right: spacing.small,
+    zIndex: 1
   }
 });
