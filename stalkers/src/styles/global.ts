@@ -23,8 +23,8 @@ export const colours = {
   evidenceDark: "#AB8224",
 
   /* Sticky note */
-  stickyLight: "#FFEB57",
-  stickyDark: "#E1D638",
+  stickyLight: "#FFE680",
+  stickyDark: "#E8CC65",
 
   /* General */
   gray: "#898989",
@@ -72,7 +72,9 @@ export const global = StyleSheet.create({
     borderRadius: 4,
   },
   buttonText: {
-    color: colours.white
+    color: colours.offBlack,
+    fontSize: 13,
+    fontFamily: "Comic"
   },
 
   /* Page */
@@ -126,6 +128,7 @@ export const global = StyleSheet.create({
     paddingVertical: spacing.small,
     color: colours.white,
     backgroundColor: colours.darkerBlue,
+    fontFamily: "Comic"
   },
 
   /* Account */
@@ -164,6 +167,10 @@ export const global = StyleSheet.create({
     backgroundColor: colours.evidenceLight
   },
   boardHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: spacing.medium,
     height: 36,
 
     backgroundColor: colours.evidenceDark
@@ -172,6 +179,11 @@ export const global = StyleSheet.create({
     padding: spacing.medium,
     flexDirection: "row",
     gap: spacing.small
+  },
+  boardAddNote: {
+    backgroundColor: colours.stickyDark,
+    borderRadius: spacing.small,
+    padding: spacing.small
   },
 
   /* File */
@@ -197,5 +209,18 @@ export const global = StyleSheet.create({
     top: 0,
     right: spacing.small,
     zIndex: 1
+  },
+
+  /* Forum */
+  forumContainer: {
+    backgroundColor: colours.offBlack
+  },
+  forumMessageContainer: {
+    alignSelf: "flex-end",
+    marginBottom: spacing.large,
+    padding: spacing.medium
+  },
+  forumMessage: {
+    alignSelf: "flex-end",
   }
 });

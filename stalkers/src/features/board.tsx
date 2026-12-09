@@ -1,7 +1,7 @@
 
 import { Pressable, Text, View, TextInput, PanResponder, Animated } from "react-native";
 import { useState, useRef } from "react";
-import { global } from '../styles/global'
+import { colours, global, spacing } from '../styles/global'
 import { useGameStore } from "@/state/gameStore";
 import { caseData } from "@/engine/caseData";
 
@@ -45,7 +45,7 @@ function StickyNote({ remove }: { remove: () => void }) {
         top: 20,
         left: 20,
         width: 180,
-        backgroundColor: "#FFE680",
+        backgroundColor: colours.stickyLight,
         padding: 10,
         zIndex: 10,
         transform: position.getTranslateTransform()
@@ -56,11 +56,11 @@ function StickyNote({ remove }: { remove: () => void }) {
       <View
         {...drag.panHandlers}
         style={{
-          backgroundColor: "#E8CC65",
+          backgroundColor: colours.stickyDark,
           padding: 10
         }}
       >
-        <Text style={{ color: "black", fontWeight: "bold" }}>
+        <Text style={{ color: "black", fontWeight: "bold", fontFamily: "Comic" }}>
           Drag Note
         </Text>
       </View>
@@ -70,18 +70,19 @@ function StickyNote({ remove }: { remove: () => void }) {
         value={text}
         onChangeText={setText}
         placeholder="Write your clue..."
-        placeholderTextColor="#777"
+        placeholderTextColor={colours.gray}
         multiline
         style={{
+          fontFamily: "Comic",
           minHeight: 100,
-          color: "black",
+          color: colours.offBlack,
           textAlignVertical: "top"
         }}
       />
 
       {/* Delete the sticky note */}
       <Pressable onPress={remove}>
-        <Text style={{ color: "red" }}>Delete</Text>
+        <Text style={{ color: "red", fontFamily: "Comic" }}>Delete</Text>
       </Pressable>
 
     </Animated.View>
@@ -158,8 +159,12 @@ export default function Board() {
           <View style={global.postImagePlaceholder}>
             <Text style={global.bodySmall}>{post.description}</Text>
           </View>
+          {/* account name */}
+          <Text style={[global.bodySmall, {marginVertical: spacing.small}] }>
+            {caseData.accounts.find((account) => account.id === post.accountId)?.username}
+          </Text>
           {/* image caption */}
-          <Text style={global.body}>{post.caption}</Text>
+          <Text style={global.bodySmall}>{post.caption}</Text>
         </View>
       )
     }
@@ -184,18 +189,11 @@ export default function Board() {
       {/* Evidence board header */}
       <View style={global.boardHeader}>
 
-        <Text style={global.body}>Evidence Board</Text>
+        <Text style={global.subheading}>Evidence board</Text>
 
         {/* Add sticky note button */}
-        <Pressable
-          onPress={addNote}
-          style={{
-            backgroundColor: "#FFE680",
-            padding: 10,
-            borderRadius: 5
-          }}
-        >
-          <Text style={{ color: "black" }}>+ Add Note</Text>
+        <Pressable onPress={addNote} style={global.boardAddNote}>
+          <Text style={global.buttonText}>+ Add Note</Text>
         </Pressable>
 
       </View>

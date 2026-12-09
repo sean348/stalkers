@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Pressable, Text, View, TextInput, ScrollView } from "react-native";
-import { global } from '../../styles/global'
+import { colours, global, spacing } from '../../styles/global'
 import { useGameStore } from "@/state/gameStore";
 import { caseData } from "@/engine/caseData";
 import { reverseImageSearch } from "@/engine/tools";
@@ -12,7 +12,7 @@ export default function ReverseImageSearch() {
 
     const pinned = useGameStore((state) => state.pinned);
 
-    // fetch only images out of pinned [] from game store
+    // fetch only images out of pinned [] from game store - TEMP (should be dragged from evidence board)
     const imagesFound = caseData.files.filter((f) => pinned.includes(f.id));
 
     function searchPostsFromImageId(id: string) {
@@ -37,13 +37,16 @@ export default function ReverseImageSearch() {
             {/* Heading */}
             <Text style={global.heading}>REVERSE IMAGE SEARCH</Text>
 
-            {/* Show pinned image names */}
-            {imagesFound?.map((f) => (
-                <Pressable key={f.id} onPress={() => searchPostsFromImageId(f.id)}>
-                    <Text style={global.bodySmall}>{f.id}</Text>
-                    <Text style={global.bodySmall}>{f.description}</Text>
-                </Pressable>
-            ))}
+            <View style={{ flexDirection: "row" }}>
+                {/* Show pinned image names - TEMP */}
+                {imagesFound?.map((f) => (
+                    <Pressable 
+                        style={{ backgroundColor: colours.darkerBlue, padding: spacing.small, margin: spacing.small }} 
+                        key={f.id} onPress={() => searchPostsFromImageId(f.id)}>
+                        <Text style={global.bodySmall}>{f.id}</Text>
+                    </Pressable>
+                ))}
+            </View>
 
             <View style={global.accountPostsContainer}>
                 {/* Show posts */}
@@ -53,8 +56,12 @@ export default function ReverseImageSearch() {
                         <View style={global.postImagePlaceholder}>
                             <Text style={global.bodySmall}>{post.description}</Text>
                         </View>
+                        {/* account name */}
+                        <Text style={[global.bodySmall, {marginVertical: spacing.small}] }>
+                            {caseData.accounts.find((account) => account.id === post.accountId)?.username}
+                        </Text>
                         {/* image caption */}
-                        <Text style={global.body}>{post.caption}</Text>
+                        <Text style={global.bodySmall}>{post.caption}</Text>
                     </Pressable>
                 ))}
             </View>
