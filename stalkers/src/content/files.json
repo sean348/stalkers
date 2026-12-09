@@ -1,1 +1,33 @@
-[]
+[
+    {
+        "id": "file_john_brody_jacket",
+        "postId": "",
+        "placeId": "n/a",
+        "isOriginal": false,
+        "takenAt": "01/12/26, 09:27"
+    },
+    {
+        "id": "file_john_brody_red_restaurant",
+        "postId": "",
+        "placeId": "n/a",
+        "isOriginal": false,
+        "takenAt": "01/12/2026, 09:32"
+    },
+    {
+        "id": "file_john_brody_motorbike",
+        "postId": "",
+        "placeId": "n/a",
+        "isOriginal": false,
+        "takenAt": "01/12/2026, 09:41"
+    },
+
+
+    {
+        "id": "file_starting_evidence_ransom_note",
+        "postId": "",
+        "placeId": "",
+        "isOriginal": true,
+        "description": "Photo with gang emblem, with text stating 'We have taken your daughter, you have until 00:00 to give us 100,000 or she is gone for good.'",
+        "takenAt": "01/12/2026, 01:32"
+    }
+]
