@@ -26,6 +26,7 @@ export type Post = {
   date: string;
   description?: string; // describes what's in the post e.g. "car in front of warehouse"
   caption: string;
+  similarToFileId?: string;
   fileId?: string;
 };
 
