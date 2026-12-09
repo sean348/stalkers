@@ -126,6 +126,7 @@ export const global = StyleSheet.create({
     marginTop: spacing.small,
     paddingHorizontal: spacing.large,
     paddingVertical: spacing.small,
+    fontSize: 13,
     color: colours.white,
     backgroundColor: colours.darkerBlue,
     fontFamily: "Comic"
@@ -222,5 +223,18 @@ export const global = StyleSheet.create({
   },
   forumMessage: {
     alignSelf: "flex-end",
+  },
+
+  /* Place */
+  placeContainer: {
+    width: "fit-content",
+    padding: spacing.medium,
+    borderRadius: spacing.small,
+    backgroundColor: colours.darkerBlue
+  },
+  propertyPlacesContainer: {
+    flexDirection: "row",
+    marginVertical: spacing.medium,
+    gap: spacing.medium
   }
 });

@@ -15,7 +15,7 @@
         "placeId": "place_your_house",
         "isOriginal": false,
         "takenAt": "01/12/2026, 09:32",
-        "similarToFileId": "file_starting_evidence_ransom_note",
+        "similarToFileId": "",
         "description": "A photo of John on a date at the red herring restaurant."
     },
     {
@@ -24,7 +24,7 @@
         "placeId": "place_your_house",
         "isOriginal": false,
         "takenAt": "01/12/2026, 09:41",
-        "similarToFileId": "file_starting_evidence_ransom_note",
+        "similarToFileId": "",
         "description": "Photo of John on a motorbike with a fake number plate showing in the image."
     },
     {
@@ -33,6 +33,7 @@
         "placeId": "place_your_house",
         "isOriginal": false,
         "takenAt": "01/12/2026, 12:28",
+        "similarToFileId": "file_starting_evidence_ransom_note",
         "description": "A photo of Patrick and other gang members graffiti-ing the gang's emblem on a wall under a bridge."
     },
     {
@@ -41,6 +42,7 @@
         "placeId": "place_your_house",
         "isOriginal": false,
         "takenAt": "01/12/2026, 12:40",
+        "similarToFileId": "",
         "description": "A photo of Patrick smiling with other gang members outside of the gang’s warehouse with the unit number of the warehouse in the photo."
     },
     {
@@ -49,7 +51,8 @@
         "placeId": "place_warehouse",
         "isOriginal": true,
         "takenAt": "01/12/2026, 13:12",
-        "description": "A photo of Patrick showing off his new car that he recently bought with the car's number plate visible in the image."
+        "similarToFileId": "",
+        "description": "A photo of Patrick showing off his new car that he recently bought with the car's number plat (AR26 BOY) visible in the image."
     },
     {
         "id": "file_restaurant_announcement",
@@ -57,6 +60,7 @@
         "placeId": "place_your_house",
         "isOriginal": false,
         "takenAt": "01/12/2026, 14:50",
+        "similarToFileId": "file_starting_evidence_ransom_note",
         "description": "A photo of the logo of the Red Herring restaurant which has a similar logo to the gang emblem."
     },
     {
@@ -65,6 +69,7 @@
         "placeId": "place_your_house",
         "isOriginal": false,
         "takenAt": "01/12/2026, 14:52",
+        "similarToFileId": "",
         "description": "A photo of customers enjoying steak and chips on steak night."
     },
     {
@@ -73,6 +78,7 @@
         "placeId": "place_your_house",
         "isOriginal": false,
         "takenAt": "01/12/2026, 14:57",
+        "similarToFileId": "",
         "description": "A photo of one of the restaurant's delivery vans with the restaurant emblem on the side of it."
     },
     {
@@ -80,7 +86,8 @@
         "postId": "",
         "placeId": "",
         "isOriginal": true,
-        "description": "Photo with gang emblem, with text stating 'We have taken your daughter, you have until 00:00 to give us 100,000 or she is gone for good.'",
-        "takenAt": "01/12/2026, 01:32"
+        "takenAt": "01/12/2026, 01:32",
+        "similarToFileId": "",
+        "description": "Photo with gang emblem, with text stating 'We have taken your daughter, you have until 00:00 to give us 100,000 or she is gone for good.'"
     }
 ]

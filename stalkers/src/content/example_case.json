@@ -1,5 +1,5 @@
 {
-    "people": [ "john_brody", "patrick_jane", "red_herring_restaurant" ],
+    "people": [ "john_brody", "patrick_jane", "red_herring_restaurant", "bruno" ],
     "accounts": [ "acc_john_brody", "acc_social_patrick_jane", "acc_forum_patrick_jane", "acc_red_herring" ],
     "posts": [
         "post_john_brody_jacket", "post_john_brody_restaurant", "post_john_brody_motorbike",

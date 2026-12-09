@@ -170,11 +170,14 @@ export default function Board() {
     }
     else if (place) {
       return (
-        <View>
+        <View style={global.placeContainer}>
           {/* delete button */}
           <Pressable style={global.deleteCard} onPress={() => removePin(id)}>
             <Text style={global.bodySmall}>x</Text>
           </Pressable>
+          <Text style={global.bodySmall}>{place.line1}</Text>
+          <Text style={global.bodySmall}>{place.road}</Text>
+          <Text style={global.bodySmall}>{place.postcode}</Text>
         </View>
       )
     }
