@@ -1,12 +1,21 @@
 {
-    "people": [ "john_brody", "", "id3", "id4" ],
-    "accounts": [ "acc_john_brody", "id2", "id3", "id4" ],
-    "posts": [ "post_john_brody_jacket", "post_john_brody_restaurant", "post_john_brody_motorbike", "id4" ],
-    "files": [ "file_starting_evidence_ransom_note", "id2", "id3", "id4" ],
-    "places": [ "id1", "id2", "id3", "id4" ],
-    "vehicles": [ "id1", "id2", "id3", "id4" ],
+    "people": [ "john_brody", "patrick_jane", "red_herring_restaurant" ],
+    "accounts": [ "acc_john_brody", "acc_social_patrick_jane", "acc_forum_patrick_jane", "acc_red_herring" ],
+    "posts": [
+        "post_john_brody_jacket", "post_john_brody_restaurant", "post_john_brody_motorbike",
+        "post_patrick_jane_graffiti", "post_patrick_jane_warehouse", "post_patrick_jane_car",
+        "post_restaurant_announcement", "post_steak_night", "post_delivery_van"
+    ],
+    "files": [
+        "file_starting_evidence_ransom_note",
+        "file_john_brody_jacket", "file_john_brody_red_restaurant", "file_john_brody_motorbike",
+        "file_patrick_jane_graffiti", "file_patrick_jane_warehouse", "file_patrick_jane_car",
+        "file_restaurant_announcement", "file_steak_night", "file_delivery_van"
+    ],
+    "places": [ "place_warehouse", "place_red_herring_restaurant", "place_graffiti_bridge", "place_your_house" ],
+    "vehicles": [ "vehicle_silver_stolen_motorbike", "vehicle_red_car", "vehicle_gold_restaurant_delivery_van" ],
 
-    "startEvidence": [ "file_starting_evidence_ransom_note", "" ],
+    "startEvidence": [ "file_starting_evidence_ransom_note" ],
 
-    "answer": { "leaderId": "id",  "placeId": "id" }
+    "answer": { "leaderId": "", "placeId": "place_warehouse" }
 }
