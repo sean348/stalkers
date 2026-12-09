@@ -109,6 +109,12 @@ export default function Board() {
     );
   }
 
+  function removePin(id: string) {
+    console.log("BOARD pinned: " + useGameStore.getState().pinned);
+    useGameStore.getState().unpin(id);
+    console.log("BOARD unpin: " + useGameStore.getState().pinned);
+  }
+
   console.log("EVIDENCE BOARD pinned: " + pinned);
 
   function drawEvidenceCard(id: string) {
@@ -120,12 +126,20 @@ export default function Board() {
     if (account) {
       return (
         <View style={global.accountContainer}>
+          {/* delete button */}
+          <Pressable style={global.deleteCard} onPress={() => removePin(id)}>
+            <Text style={global.bodySmall}>x</Text>
+          </Pressable>
         </View>
       )
     }
     else if (file) {
       return (
         <View style={global.fileContainer}>
+          {/* delete button */}
+          <Pressable style={global.deleteCard} onPress={() => removePin(id)}>
+            <Text style={global.bodySmall}>x</Text>
+          </Pressable>
           {/* placeholder image description */}
           <View style={global.fileImagePlaceholder}>
             <Text style={global.bodySmall}>{file.description}</Text>
@@ -136,6 +150,10 @@ export default function Board() {
     else if (post) {
       return (
         <View style={global.postContainer}>
+          {/* delete button */}
+          <Pressable style={global.deleteCard} onPress={() => removePin(id)}>
+            <Text style={global.bodySmall}>x</Text>
+          </Pressable>
           {/* placeholder image description */}
           <View style={global.postImagePlaceholder}>
             <Text style={global.bodySmall}>{post.description}</Text>
@@ -147,7 +165,12 @@ export default function Board() {
     }
     else if (place) {
       return (
-        <View></View>
+        <View>
+          {/* delete button */}
+          <Pressable style={global.deleteCard} onPress={() => removePin(id)}>
+            <Text style={global.bodySmall}>x</Text>
+          </Pressable>
+        </View>
       )
     }
     else {
