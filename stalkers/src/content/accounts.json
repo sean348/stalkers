@@ -1,16 +1,31 @@
+
 [
-    {
-        "id": "acc_patrick",
-        "personId": "patrick",
-        "platform": "social_media",
-        "username": "@patrickkjanee",
-        "bio": "check out my sh*t"
-    },
     {
         "id": "acc_john_brody",
         "personId": "john_brody",
         "platform": "social_media",
-        "username": "@johnbrody67",
-        "bio": "If you haven't heard, I'm pretty cool"
+        "username": "@johnjbrody67",
+        "bio": "If you haven’t heard, I’m pretty cool!"
+    },
+    {
+        "id": "acc_social_patrick_jane",
+        "personId": "patrick_jane",
+        "platform": "social_media",
+        "username": "@pjanetheace50",
+        "bio": "A man with a plan!"
+    },
+    {
+        "id": "acc_forum_patrick_jane",
+        "personId": "patrick_jane",
+        "platform": "forum",
+        "username": "@pjanetheace50",
+        "bio": "Living the high life, check me out!"
+    },
+    {
+        "id": "acc_red_herring",
+        "personId": "red_herring_restaurant",
+        "platform": "social_media",
+        "username": "@theredherringrestuarant",
+        "bio": "Enjoy 2 for 1 on selected smash burger meals. Offer ends this Friday!"
     }
 ]

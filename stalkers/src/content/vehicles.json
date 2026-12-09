@@ -1,10 +1,27 @@
+
 [
     {
         "id": "vehicle_silver_stolen_motorbike",
-        "make": "yamaha",
+        "make": "Yamaha",
         "personId": "john_brody",
         "plate": "HO76 ART",
         "colour": "Satin Silver",
         "logbookIssued": "no"
+    },
+    {
+        "id": "vehicle_red_car",
+        "make": "Ferrari",
+        "personId": "patrick_jane",
+        "plate": "AR26 BOY",
+        "colour": "Metallic Velvet Red",
+        "logbookIssued": "yes"
+    },
+    {
+        "id": "vehicle_gold_restaurant_delivery_van",
+        "make": "Volkswagen",
+        "personId": "red_herring_restaurant",
+        "plate": "RH76 RES",
+        "colour": "Bahama Gold",
+        "logbookIssued": "yes"
     }
 ]

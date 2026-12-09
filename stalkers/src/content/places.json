@@ -1,26 +1,35 @@
+
 [
     {
         "id": "place_warehouse",
-        "name": "unit 4",
-        "line1": "1A Chance Street ? - two streets",
-        "road": "Harold's Cove Rd",
+        "name": "gang_warehouse",
+        "line1": "1A Chance Street",
+        "road": "Harold’s Cove Road",
         "postcode": "HC15 8QA",
-        "ownerId": "should be gang leader?"
+        "ownerId": ""
     },
     {
-        "id": "place_red_herring",
-        "name": "The Red Herring",
-        "line1": "1A",
-        "road": "Redland Way",
+        "id": "place_red_herring_restaurant",
+        "name": "the_red_herring_restaurant",
+        "line1": "1A Redland Way",
+        "road": "Red Herring Street",
         "postcode": "RH1 2ER",
         "ownerId": ""
     },
     {
-        "id": "",
-        "name": "",
-        "line1": "",
-        "road": "",
-        "postcode": "",
+        "id": "place_graffiti_bridge",
+        "name": "silver_rise_bridge",
+        "line1": "Silver Rise Bridge",
+        "road": "Bridge St.",
+        "postcode": "BS08 7DB",
+        "ownerId": ""
+    },
+    {
+        "id": "place_your_house",
+        "name": "Players House",
+        "line1": "10 Main Close",
+        "road": "Chance Street",
+        "postcode": "CH10 2AN",
         "ownerId": ""
     }
 ]
