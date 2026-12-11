@@ -1,4 +1,5 @@
-import { Pressable, Text, View } from "react-native";
+
+import { Pressable, Text, View, ScrollView } from "react-native";
 import { global } from '../styles/global'
 import { router } from "expo-router";
 
@@ -34,15 +35,50 @@ function startGame() {
 }
 
 export default function Intro() {
-	return (
-    <View style={global.page}>
-      {/* Heading */}
-      <Text style={global.heading}>Intro page - Shows backstory</Text>
+    return (
+        <View style={global.page}>
 
-      {/* Start / Reset game */}
-      <Pressable style={global.button} onPress={() => startGame()}>
-        <Text style={global.buttonText}>Start game</Text>
-      </Pressable>
-  	</View>
-  );
+            {/* Heading */}
+            <Text style={global.heading}>BACKSTORY</Text>
+
+            {/* Game backstory */}
+            <ScrollView style={{ padding: 20 }}>
+
+                <Text style={global.body}>
+                    You are a secret agent working for MI5.
+                </Text>
+
+                <Text style={global.body}>
+                    {"\n"}On a previous mission you took out one of the crime gangs' enemy gangs but you broke international law doing it and you managed to cover it up. However one of the gang members hacked into the MI5 system and found information about what you did and how it's been covered up.
+                </Text>
+
+                <Text style={global.body}>
+                    {"\n"}You are asleep in your house, and hear the house get broken into, you hear shouting and the screams of your daughter.
+                </Text>
+
+                <Text style={global.body}>
+                    {"\n"}You rush into her room but it's too late, the members have taken your daughter and jumped out of the bedroom window and ran off. All you have left is a note left by the members.
+                </Text>
+
+                <Text style={global.body}>
+                    {"\n"}The gang members threaten to go public with the information that you heavily broke international law if you contact the authorities about the kidnapping.
+                </Text>
+
+                <Text style={global.body}>
+                    {"\n"}They say on the note that you need to bring them £10,000 within the next week or the gang members will kill your daughter and that they have taken her to an undisclosed location.
+                </Text>
+
+                <Text style={global.body}>
+                    {"\n"}You grab your things, tell your wife that you will be gone for a few days to find your daughter and head out of the house.
+                </Text>
+
+            </ScrollView>
+
+            {/* Start / Reset game */}
+            <Pressable style={global.button} onPress={() => startGame()}>
+                <Text style={global.buttonText}>Start game</Text>
+            </Pressable>
+
+        </View>
+    );
 }
