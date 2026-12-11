@@ -17,5 +17,5 @@
 
     "startEvidence": [ "file_starting_evidence_ransom_note" ],
 
-    "answer": { "leaderId": "", "placeId": "place_warehouse" }
+    "answer": { "leaderId": "Bruno", "placeId": "place_warehouse" }
 }
