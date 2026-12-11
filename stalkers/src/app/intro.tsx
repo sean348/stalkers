@@ -1,6 +1,6 @@
 
 import { Pressable, Text, View, ScrollView } from "react-native";
-import { global } from '../styles/global'
+import { global, spacing } from '../styles/global'
 import { router } from "expo-router";
 
 import { useGameStore } from "@/state/gameStore";
@@ -39,10 +39,10 @@ export default function Intro() {
         <View style={global.page}>
 
             {/* Heading */}
-            <Text style={global.heading}>BACKSTORY</Text>
+            <Text style={[global.heading, { margin: spacing.xxLarge }]}>BACKSTORY</Text>
 
             {/* Game backstory */}
-            <ScrollView style={{ padding: 20 }}>
+            <View style={{ padding: 20 }}>
 
                 <Text style={global.body}>
                     You are a secret agent working for MI5.
@@ -72,10 +72,10 @@ export default function Intro() {
                     {"\n"}You grab your things, tell your wife that you will be gone for a few days to find your daughter and head out of the house.
                 </Text>
 
-            </ScrollView>
+            </View>
 
             {/* Start / Reset game */}
-            <Pressable style={global.button} onPress={() => startGame()}>
+            <Pressable style={[global.button, {width: "fit-content", margin: spacing.xxLarge}]} onPress={() => startGame()}>
                 <Text style={global.buttonText}>Start game</Text>
             </Pressable>
 

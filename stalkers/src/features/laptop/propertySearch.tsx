@@ -30,7 +30,7 @@ export default function PropertySearch() {
     return (
         <View style={global.browserContentContainer}>
             {/* Heading */}
-            <Text style={global.heading}>PROPERTY SEARCH</Text>
+            <Text style={global.heading}>PROPERTY OWNERSHIP SEARCH</Text>
             {/* Search input */}
             <TextInput 
                 style={global.browserSearchBar}

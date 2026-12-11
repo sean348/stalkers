@@ -72,6 +72,11 @@ export const global = StyleSheet.create({
     borderRadius: 4,
   },
   buttonText: {
+    color: colours.white,
+    fontSize: 13,
+    fontFamily: "Comic"
+  },
+  buttonTextBlack: {
     color: colours.offBlack,
     fontSize: 13,
     fontFamily: "Comic"

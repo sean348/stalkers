@@ -196,7 +196,7 @@ export default function Board() {
 
         {/* Add sticky note button */}
         <Pressable onPress={addNote} style={global.boardAddNote}>
-          <Text style={global.buttonText}>+ Add Note</Text>
+          <Text style={global.buttonTextBlack}>+ Add Note</Text>
         </Pressable>
 
       </View>

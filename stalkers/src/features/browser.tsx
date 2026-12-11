@@ -62,7 +62,7 @@ export default function Browser() {
               <Text style={global.body}>Metadata search</Text>
             </Pressable>
             <Pressable onPress={() => setPage("property")} style={global.browserLink}>
-              <Text style={global.body}>Property search</Text>
+              <Text style={global.body}>Property ownership search</Text>
             </Pressable>
             <Pressable onPress={() => setPage("vehicle")} style={global.browserLink}>
               <Text style={global.body}>Vehicle search</Text>
